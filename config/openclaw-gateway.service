@@ -1,0 +1,22 @@
+# OpenClaw Gateway systemd user service
+# Install to: ~/.config/systemd/user/openclaw-gateway.service
+# Enable: systemctl --user enable --now openclaw-gateway
+# Restart: systemctl --user restart openclaw-gateway
+# Logs: journalctl --user -u openclaw-gateway -f
+
+[Unit]
+Description=OpenClaw Gateway
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/openclaw gateway start
+Restart=always
+RestartSec=10
+Environment=HOME=%h
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+# Virtual display for Chrome automation (if no monitor attached)
+Environment=DISPLAY=:99
+
+[Install]
+WantedBy=default.target

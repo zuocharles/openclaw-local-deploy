@@ -1,0 +1,67 @@
+// OpenClaw config template for local machine deployment
+// Copy to ~/.openclaw/openclaw.json and fill in your values
+// Format: JSON5 (comments and trailing commas allowed)
+{
+  "agents": {
+    "defaults": {
+      "model": {
+        "primary": "moonshot/kimi-k2.5"
+      },
+      "compaction": {
+        "mode": "safeguard",
+        "memoryFlush": {
+          "enabled": true,
+          "softThresholdTokens": 6000
+        }
+      },
+      "heartbeat": {
+        "every": "30m",
+        "target": "last"
+      }
+    },
+    "list": [
+      {
+        "id": "personal-assistant",
+        "workspace": "/home/YOUR_USERNAME/.openclaw/workspace-personal-assistant",
+        "agentDir": "/home/YOUR_USERNAME/.openclaw/agents/personal-assistant/agent",
+        "model": "moonshot/kimi-k2.5"
+      }
+    ]
+  },
+  "tools": {
+    "exec": {},
+    "web": {
+      "search": {
+        // web_search Brave API key goes HERE — NOT in auth-profiles.json
+        "enabled": true,
+        "provider": "brave",
+        "apiKey": "YOUR_BRAVE_API_KEY"
+        // Get free key at: https://api.search.brave.com
+        // Free tier = ~2,000 queries/month
+      }
+    }
+  },
+  "gateway": {
+    "port": 18789,
+    "mode": "local",
+    "bind": "loopback",
+    "auth": {
+      "mode": "token",
+      "token": "YOUR_GATEWAY_TOKEN"
+      // Generate: openssl rand -hex 24
+    },
+    "tailscale": {
+      "mode": "off"
+    }
+  },
+  "channels": {
+    "discord": {
+      "enabled": true,
+      "accounts": {
+        "raschel-bot": {
+          "token": "YOUR_DISCORD_BOT_TOKEN"
+        }
+      }
+    }
+  }
+}
