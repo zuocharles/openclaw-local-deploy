@@ -1,8 +1,21 @@
-# Keep Laptop Running With Lid Closed (Ubuntu)
+# Keep Laptop Running With Lid Closed
 
 ---
 
-## Step 1: Disable Sleep on Lid Close
+## Windows
+
+1. Right-click Start → **Power Options**
+2. Click **"Choose what closing the lid does"** (left sidebar)
+3. Set **"When I close the lid"** → **"Do nothing"** (for both battery and plugged in)
+4. Click **Save changes**
+
+To also prevent sleep:
+- Power Options → **Change plan settings** → **Change advanced power settings**
+- Set **Sleep → Sleep after** → **Never** (plugged in)
+
+---
+
+## Ubuntu — Step 1: Disable Sleep on Lid Close
 
 ```bash
 sudo nano /etc/systemd/logind.conf

@@ -3,7 +3,7 @@
 Deploy OpenClaw on a personal machine (laptop or Mac Mini) instead of a cloud VPS.
 Adapted from [openclaw-aws-secure-deploy](https://github.com/zuocharles/openclaw-aws-secure-deploy) for local/self-hosted use.
 
-**Supports:** Ubuntu 22.04 LTS (Dell XPS, any laptop), macOS (Mac Mini)
+**Supports:** Windows (native), Ubuntu 22.04 LTS, macOS (Mac Mini)
 **Official Docs:** https://docs.openclaw.ai/
 
 ---
@@ -22,26 +22,34 @@ Adapted from [openclaw-aws-secure-deploy](https://github.com/zuocharles/openclaw
 
 ## Quick Start
 
-### Fresh Ubuntu Install
+### Option A: Windows (Keep Existing OS — Easiest)
+
+OpenClaw has a native Windows installer. No Ubuntu required.
+
+```powershell
+# Run in PowerShell as Administrator
+iwr -useb https://openclaw.ai/install.ps1 | iex
+
+# Then run onboarding
+openclaw onboard
+```
+
+For lid-closed operation on Windows, see docs/lid-closed-setup.md (Windows section).
+
+### Option B: Ubuntu (Clean Install — Recommended for Best Compatibility)
 
 ```bash
-# 1. Install Ubuntu 22.04 LTS on the laptop
-#    Download: https://ubuntu.com/download/server
-#    Flash to USB: https://etcher.balena.io/
-#    Boot from USB (F12 on Dell), select "Install Ubuntu Server"
+# 1. Download Ubuntu 22.04 LTS: https://ubuntu.com/download/server
+# 2. Flash to USB: https://etcher.balena.io/
+# 3. Boot from USB (F12 on Dell), select "Install Ubuntu Server"
 
-# 2. Clone this repo on the laptop
+# 4. Clone this repo and run setup
 git clone https://github.com/zuocharles/openclaw-local-deploy.git
 cd openclaw-local-deploy
-
-# 3. Run setup
 bash scripts/setup.sh
 
-# 4. Harden security
+# 5. Harden security
 sudo bash scripts/security-harden.sh
-
-# 5. Keep laptop running with lid closed
-# Follow: docs/lid-closed-setup.md
 
 # 6. Start gateway
 systemctl --user start openclaw-gateway
